@@ -1,0 +1,28 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  config:
+    import: "classpath:env.properties"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/code-collab-app-root
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  main:
+    web-application-type: servlet
+
+aws:
+  region: us-west-1
+  s3:
+    buckets:
+      files: code-collab-orangetbh
