@@ -17,7 +17,7 @@ import software.amazon.awssdk.services.s3.model.S3Object;
 import java.util.List;
 
 @Service
-public class UserService {
+class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;

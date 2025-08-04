@@ -174,7 +174,7 @@ export default function Page() {
 
     const {data:createdRoomId, mutate:createRoomMutate} = useMutation({
         mutationFn: async () => {
-            const response = await fetch("http://localhost:8080/collab/start-room", {
+            const response = await fetch("http://localhost:8080/collab/", {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json"
@@ -239,7 +239,7 @@ export default function Page() {
     })
     const {data:joinedRoomId, mutate:joinRoomMutate} = useMutation({
         mutationFn: async (inputRoomId: string) => {
-            const response = await fetch("http://localhost:8080/collab/join-existing-room", {
+            const response = await fetch("http://localhost:8080/collab/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -324,29 +324,26 @@ export default function Page() {
         setValue(value ?? "")
 
         if (!stompClientRef.current || (!createdRoomId && !joinedRoomId) || !editorRef.current) { return }
-        if (debounceRef.current) { 
-            clearTimeout(debounceRef.current)
-            return 
-        }
+        // if (debounceRef.current) { 
+        //     clearTimeout(debounceRef.current)
+        //     return 
+        // }
 
         const toSendRoomId = createdRoomId ? createdRoomId : joinedRoomId
 
-        debounceRef.current = setTimeout(() => {
-            if (!stompClientRef.current || (!createdRoomId && !joinedRoomId) || !editorRef.current) { return }
-            console.log("Sending websocket update to server...")
-            stompClientRef.current.publish({
-                destination: `/app/collab/${toSendRoomId}`,
-                body: JSON.stringify({
-                    language: language,
-                    version: LANGUAGE_VERSIONS[language],
-                    files: [
-                        {
-                            content: editorRef.current.getValue()
-                        }
-                    ]
-                })
+        console.log("Sending websocket update to server...")
+        stompClientRef.current.publish({
+            destination: `/app/collab/${toSendRoomId}`,
+            body: JSON.stringify({
+                language: language,
+                version: LANGUAGE_VERSIONS[language],
+                files: [
+                    {
+                        content: editorRef.current.getValue()
+                    }
+                ]
             })
-        }, 1000)
+        })
         
     }
 

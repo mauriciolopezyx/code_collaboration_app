@@ -43,7 +43,7 @@ export default function Page() {
     const {isPending:submitting, isError, error, mutate} = useMutation({
         mutationFn: async () => {
             console.log("submitting reset password *Attempt*")
-            const response = await fetch("http://localhost:8080/users/me/reset-password", {
+            const response = await fetch("http://localhost:8080/users/me/password", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

@@ -13,7 +13,7 @@ import java.util.Map;
 
 @Controller
 @RequestMapping("/users")
-public class UserController {
+class UserController {
 
     private final UserService userService;
 
@@ -21,14 +21,14 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping("/me/has-password")
+    @GetMapping("/me/password")
     public ResponseEntity<?> hasPassword() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         User currentUser = (User) authentication.getPrincipal();
         return ResponseEntity.ok(Map.of("hasPassword", currentUser.hasPassword()));
     }
 
-    @PostMapping("/me/reset-password")
+    @PostMapping("/me/password")
     public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordDto resetPasswordDto) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         User currentUser = (User) authentication.getPrincipal();

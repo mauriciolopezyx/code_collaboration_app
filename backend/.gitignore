@@ -33,3 +33,7 @@ build/
 .vscode/
 
 .env
+env.properties
+application.yml
+Dockerfile
+docker-compose.yml

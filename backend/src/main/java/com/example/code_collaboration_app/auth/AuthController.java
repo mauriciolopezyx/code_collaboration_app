@@ -17,7 +17,7 @@ import java.util.Map;
 
 @RequestMapping("/auth")
 @RestController
-public class AuthController {
+class AuthController {
 
     private final JwtService jwtService;
     private final AuthService authService;

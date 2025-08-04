@@ -17,7 +17,7 @@ export default function Page() {
     const {mutate:rpMutate} = useMutation({
         mutationFn: async () => {
             console.log("requesting reset password")
-            const response = await fetch("http://localhost:8080/users/me/has-password", {
+            const response = await fetch("http://localhost:8080/users/me/password", {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json"

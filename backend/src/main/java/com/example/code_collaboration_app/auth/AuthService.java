@@ -26,7 +26,7 @@ import java.util.Optional;
 import java.util.Random;
 
 @Service
-public class AuthService {
+class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;

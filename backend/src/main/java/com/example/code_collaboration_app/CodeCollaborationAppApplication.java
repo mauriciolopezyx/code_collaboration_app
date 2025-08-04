@@ -14,18 +14,4 @@ public class CodeCollaborationAppApplication {
 		SpringApplication.run(CodeCollaborationAppApplication.class, args);
 	}
 
-//	@Bean
-//	CommandLineRunner runner(
-//			S3Service s3Service,
-//			S3Buckets s3Buckets
-//	) {
-//		return args -> {
-//			s3Service.putObject(
-//					s3Buckets.getFiles(),
-//					"testagain",
-//					"Hello World!".getBytes()
-//			);
-//		};
-//	}
-
 }

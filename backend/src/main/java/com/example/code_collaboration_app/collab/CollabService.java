@@ -27,7 +27,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
-public class CollabService {
+class CollabService {
     private final RestTemplate restTemplate;
     private final S3Service s3Service;
     private final S3Buckets s3Buckets;
