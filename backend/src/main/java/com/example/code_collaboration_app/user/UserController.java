@@ -5,6 +5,7 @@ import com.example.code_collaboration_app.user.dto.RequestPaginationDto;
 import com.example.code_collaboration_app.user.dto.ResetPasswordDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -22,9 +23,8 @@ class UserController {
     }
 
     @GetMapping("/me/password")
-    public ResponseEntity<?> hasPassword() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        User currentUser = (User) authentication.getPrincipal();
+    public ResponseEntity<?> hasPassword(@AuthenticationPrincipal User currentUser) {
+        System.out.println("has password GET Called");
         return ResponseEntity.ok(Map.of("hasPassword", currentUser.hasPassword()));
     }
 
