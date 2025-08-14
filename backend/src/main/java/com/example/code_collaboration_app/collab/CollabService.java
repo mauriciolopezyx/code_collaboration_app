@@ -95,7 +95,7 @@ class CollabService {
         String roomId = joinRoomDto.roomId();
         String username = principal.getName();
 
-        if (usernameToRooms.contains(username)) return;
+        if (usernameToRooms.containsKey(username)) return;
 
         RoomInfoDto room = rooms.get(roomId);
         System.out.println("Received a join room request with roomId " + roomId + " and user " + username);
@@ -110,7 +110,7 @@ class CollabService {
     }
 
     public ResponseEntity<?> startRoom(User currentUser) {
-        if (usernameToRooms.contains(currentUser.getUsername())) {
+        if (usernameToRooms.containsKey(currentUser.getUsername())) {
             return ResponseEntity.badRequest().body("User is already in a room");
         }
         String roomId = UUID.randomUUID().toString().substring(0, 5);
@@ -121,7 +121,7 @@ class CollabService {
         return ResponseEntity.ok(Map.of("roomId", roomId));
     }
     public ResponseEntity<?> joinExistingRoom(User currentUser, String roomId) {
-        if (usernameToRooms.contains(currentUser.getUsername())) {
+        if (usernameToRooms.containsKey(currentUser.getUsername())) {
             return ResponseEntity.badRequest().body("User is already in a room");
         }
         if (!rooms.containsKey(roomId)) {
@@ -145,7 +145,7 @@ class CollabService {
         RoomInfoDto room = rooms.get(roomId);
         System.out.println("User " + username + " has disconnected from room " + roomId);
 
-        if (room != null) {
+        if (room != null && room.members().contains(username)) {
 
             room.members().remove(username);
             messagingTemplate.convertAndSend("/topic/collab/" + roomId, room);
