@@ -152,6 +152,7 @@ class AuthService {
 
             // renews token if <5 minutes remain
             final long RENEW_THRESHOLD_MS = 5 * 60_000;
+            System.out.println("Remaining MS: "+ remainingMs + " with threshold: " + RENEW_THRESHOLD_MS);
             if (remainingMs < RENEW_THRESHOLD_MS) {
                 long ttlMs = jwtService.getExpirationTime();
                 String newToken = jwtService.generateToken(user);

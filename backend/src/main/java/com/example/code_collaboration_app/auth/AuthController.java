@@ -34,7 +34,7 @@ class AuthController {
             return ResponseEntity.ok(Map.of("email", registeredUser.getEmail()));
         } catch (RuntimeException e) {
             System.out.println(e.getMessage());
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
     }
 
@@ -63,7 +63,7 @@ class AuthController {
         } catch (RuntimeException e) {
             System.out.println("Login attempt failed~");
             System.out.println(e.getMessage());
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
     }
 
